@@ -1,9 +1,22 @@
 import sys
+import os
 
 tasks = []
 
+def load_tasks():
+    if os.path.exists("tasks.txt"):
+        with open("tasks.txt", "r", encoding="utf-8") as file:
+            for line in file:
+                tasks.append(line.strip())
+
+def save_tasks():
+    with open("tasks.txt", "w", encoding="utf-8") as file:
+        for task in tasks:
+            file.write(task + "\n")
+
 def add_task(task):
     tasks.append(task)
+    save_tasks()
     print(f"タスク '{task}' を追加しました。")
 
 def list_tasks():
@@ -15,6 +28,8 @@ def list_tasks():
             print(f"{index}. {task}")
 
 def main():
+    load_tasks()
+    
     if len(sys.argv) < 2:
         print("使用法: python main.py [add|list] [タスク名]")
         return
